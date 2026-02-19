@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JB Photo Mount Pro | Nairobi KENYA</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+
+body{
+font-family:'Inter',sans-serif;
+background:#0d0d0d;
+color:#ffffff;
+margin:0;
+}
+
+/* Brand Colors */
+:root{
+--primary-red:#d62828;
+--dark-red:#9d0208;
+--soft-red:rgba(214,40,40,0.1);
+}
+
+/* Override old yellow */
+.text-yellow-500{color:var(--primary-red)!important;}
+.bg-yellow-500{background-color:var(--primary-red)!important;}
+.hover\:bg-yellow-500:hover{background-color:var(--dark-red)!important;}
+.hover\:text-yellow-500:hover{color:var(--primary-red)!important;}
+.border-yellow-500{border-color:var(--primary-red)!important;}
+.border-yellow-500\/10{border-color:rgba(214,40,40,0.1)!important;}
+.border-yellow-500\/20{border-color:rgba(214,40,40,0.2)!important;}
+.border-yellow-500\/30{border-color:rgba(214,40,40,0.3)!important;}
+.bg-yellow-500\/10{background-color:var(--soft-red)!important;}
+
+.bg-gradient-brand{
+background:linear-gradient(to right,#9d0208,#d62828,#9d0208);
+}
+
+.text-stroke{
+-webkit-text-stroke:1px rgba(255,255,255,0.2);
+color:transparent;
+}
+
+html{scroll-behavior:smooth;}
+
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:#000;}
+::-webkit-scrollbar-thumb{background:var(--primary-red);border-radius:10px;}
+::-webkit-scrollbar-thumb:hover{background:var(--dark-red);}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(10px);}
+to{opacity:1;transform:translateY(0);}
+}
+.animate-fade-in{
+animation:fadeIn 0.8s ease-out forwards;
+}
+</style>
+</head>
+
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+const Icon = ({ name, size = 24, className = "" }) => {
+return React.createElement('i',{
+'data-lucide':name.toLowerCase(),
+className:className,
+style:{width:size,height:size,display:'inline-block'},
+ref:(el)=>{ if(el) lucide.createIcons(); }
+});
+};
+
+function App(){
+
+const [currentPage,setCurrentPage]=useState('home');
+const [isMenuOpen,setIsMenuOpen]=useState(false);
+
+const navigate=(p)=>{
+setCurrentPage(p);
+setIsMenuOpen(false);
+window.scrollTo(0,0);
+};
+
+const HomeView=()=>(
+<div className="px-6 animate-fade-in">
+<div className="max-w-7xl mx-auto py-24 text-center space-y-10">
+<h1 className="text-6xl md:text-8xl font-black leading-none">
+PHOTOS INTO <br/>
+<span className="bg-gradient-brand bg-clip-text text-transparent">
+ARTWORK
+</span>
+</h1>
+<p className="max-w-2xl mx-auto text-neutral-400 text-lg">
+Nairobi’s premium destination for epoxy mounting & professional printing.
+</p>
+<div className="flex justify-center gap-6 flex-wrap">
+<button onClick={()=>navigate('order')} className="px-10 py-4 bg-yellow-500 text-white font-bold rounded-xl">
+ORDER ONLINE
+</button>
+<button onClick={()=>navigate('portfolio')} className="px-10 py-4 border border-neutral-700 rounded-xl">
+VIEW PORTFOLIO
+</button>
+</div>
+</div>
+</div>
+);
+
+const OrderView=()=>(
+<div className="max-w-3xl mx-auto py-24 text-center">
+<h2 className="text-4xl font-black mb-6">Place Your Order</h2>
+<p className="text-neutral-400">Upload your image and we’ll prepare it professionally.</p>
+</div>
+);
+
+const PortfolioView=()=>(
+<div className="max-w-5xl mx-auto py-24 text-center">
+<h2 className="text-4xl font-black mb-6 text-yellow-500">Our Portfolio</h2>
+<p className="text-neutral-400">Luxury mounted artworks crafted in Nairobi CBD.</p>
+</div>
+);
+
+return(
+<div className="min-h-screen flex flex-col">
+
+<nav className="fixed top-0 w-full bg-black/90 border-b border-neutral-800 h-20 flex items-center px-6 z-50">
+<div className="max-w-7xl mx-auto w-full flex justify-between items-center">
+<span className="text-xl font-black text-yellow-500 cursor-pointer" onClick={()=>navigate('home')}>
+JB PHOTO MOUNT
+</span>
+<div className="hidden md:flex gap-8 uppercase text-sm text-neutral-400">
+<button onClick={()=>navigate('home')}>Home</button>
+<button onClick={()=>navigate('portfolio')}>Portfolio</button>
+<button onClick={()=>navigate('order')}>Order</button>
+</div>
+<button className="md:hidden text-yellow-500" onClick={()=>setIsMenuOpen(!isMenuOpen)}>
+<Icon name={isMenuOpen?"X":"Menu"} />
+</button>
+</div>
+</nav>
+
+{isMenuOpen && (
+<div className="fixed inset-0 bg-black flex flex-col p-12 space-y-8 text-2xl pt-32">
+<button onClick={()=>navigate('home')} className="text-yellow-500 text-left">Home</button>
+<button onClick={()=>navigate('portfolio')} className="text-yellow-500 text-left">Portfolio</button>
+<button onClick={()=>navigate('order')} className="text-yellow-500 text-left">Order</button>
+</div>
+)}
+
+<main className="pt-24 flex-grow">
+{currentPage==='home' && <HomeView/>}
+{currentPage==='portfolio' && <PortfolioView/>}
+{currentPage==='order' && <OrderView/>}
+</main>
+
+<footer className="bg-black border-t border-neutral-900 py-12 text-center text-neutral-500">
+© 2026 JB Photo Mount • Nairobi KENYA
+</footer>
+
+</div>
+);
+}
+
+const root=ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App/>);
+</script>
+</body>
+</html>
